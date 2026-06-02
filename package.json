@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "build": "npm ci --production",
+    "build": "npm ci --only=production",
     "test": "echo No tests specified"
   },
   "keywords": [
@@ -30,3 +30,4 @@
     "npm": ">=8.0.0"
   }
 }
+
