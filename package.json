@@ -1,0 +1,32 @@
+{
+  "name": "csda-unlocked",
+  "version": "1.0.0",
+  "description": "CSDA: Unlocked - Three Levels of Learning Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo Build complete",
+    "test": "echo No tests specified"
+  },
+  "keywords": [
+    "csda",
+    "learning",
+    "education"
+  ],
+  "author": "CSDA",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "compression": "^1.7.4",
+    "helmet": "^7.0.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

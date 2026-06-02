@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  csda-unlocked:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: csda-unlocked-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+    restart: unless-stopped
+    networks:
+      - csda-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    volumes:
+      - ./public:/app/public:ro
+      - ./config:/app/config:ro
+    labels:
+      - "com.csda.description=CSDA Unlocked Application"
+      - "com.csda.version=1.0.0"
+
+  nginx:
+    image: nginx:alpine
+    container_name: csda-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./public:/var/www/csda-unlocked:ro
+      # Uncomment below when SSL certificates are available
+      # - ./certs/cert.pem:/etc/nginx/ssl/cert.pem:ro
+      # - ./certs/key.pem:/etc/nginx/ssl/key.pem:ro
+    depends_on:
+      - csda-unlocked
+    restart: unless-stopped
+    networks:
+      - csda-network
+    labels:
+      - "com.csda.description=CSDA Unlocked Nginx Proxy"
+
+networks:
+  csda-network:
+    driver: bridge
+
+volumes:
+  app-data:
+    driver: local

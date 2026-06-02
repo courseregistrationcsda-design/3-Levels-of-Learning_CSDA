@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSDA: Unlocked</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bronze: #f15b2d;
+    --bronze-light: #ffe4d7;
+    --bronze-dark: #b23e26;
+    --blue: #6a1f6e;
+    --blue-light: #f1d6f1;
+    --blue-dark: #2a0b2f;
+    --gold: #ff8a3c;
+    --gold-light: #ffe8cd;
+    --gold-dark: #cc4f18;
+    --dark: #171423;
+    --mid: #4b2842;
+    --light: #9f7aa8;
+    --white: #ffffff;
+    --bg: #fdf7f2;
+    --card: #ffffff;
+    --border: #e6d8e6;
+  }
+
+  html { scroll-behavior: smooth; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  a { color: inherit; text-decoration: none; transition: color .2s ease; }
+  a:hover, a:focus-visible { color: var(--blue-dark); }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #2f0f34 0%, #6a1f6e 45%, #f15b2d 100%);
+    color: white;
+    padding: 56px 48px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(59,130,246,.15) 0%, transparent 60%),
+                radial-gradient(circle at 80% 50%, rgba(245,158,11,.12) 0%, transparent 60%);
+  }
+  .hero-tags {
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 20px; position: relative;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(245,158,11,.4);
+    padding: 4px 12px; border-radius: 20px;
+    background: rgba(245,158,11,.1);
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700; line-height: 1.1;
+    position: relative; margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 16px; color: #94a3b8;
+    max-width: 600px; margin: 0 auto 32px; position: relative;
+  }
+  .journey-bar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; position: relative; flex-wrap: wrap;
+  }
+  .journey-step {
+    display: inline-flex; flex-direction: column; align-items: center;
+    padding: 16px 28px; border-radius: 12px;
+    position: relative; min-width: 180px;
+    transition: transform .2s, box-shadow .2s, color .2s;
+    text-decoration: none; color: inherit;
+    cursor: pointer;
+  }
+  .journey-step:hover,
+  .track-header:hover,
+  .back-to-top:hover,
+  .track-footer a:hover,
+  .section-toggle:hover {
+    transform: translateY(-2px);
+    color: var(--blue-dark);
+  }
+  .journey-step:hover { box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+  .journey-step:active { transform: scale(0.97); }
+  .track-header { cursor: pointer; }
+  .track-header::after {
+    content: '▾'; margin-left: 14px;
+    font-size: 18px; transition: transform .2s ease;
+    color: rgba(15,23,42,.75);
+  }
+  .track-block.collapsed .track-header::after { transform: rotate(-90deg); }
+  .track-block.collapsed > :not(.track-header) { display: none; }
+  .back-to-top {
+    position: absolute; top: 24px; right: 24px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(15,23,42,.08); color: var(--dark);
+    text-decoration: none; font-size: 18px; box-shadow: 0 4px 12px rgba(15,23,42,.08);
+    transition: transform .2s, background .2s, box-shadow .2s;
+  }
+  .back-to-top:hover { background: rgba(59,130,246,.14); box-shadow: 0 8px 20px rgba(59,130,246,.15); }
+  
+  .hero-nav-links {
+    position: absolute; top: 24px; right: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-nav-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+    font-size: 16px; text-decoration: none;
+    transition: transform .2s, background .2s, color .2s;
+  }
+  .hero-nav-link:hover { background: rgba(255,255,255,.25); color: white; transform: translateY(-2px); }
+  
+  /* ── HERO STATS COUNTER ── */
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+    margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    position: relative; z-index: 1;
+  }
+  .stat-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+  .stat-item:nth-child(1) { animation-delay: 0.1s; }
+  .stat-item:nth-child(2) { animation-delay: 0.2s; }
+  .stat-item:nth-child(3) { animation-delay: 0.3s; }
+  .stat-item:nth-child(4) { animation-delay: 0.4s; }
+  .stat-item:nth-child(5) { animation-delay: 0.5s; }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), #ffb366);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: counterPulse 0.6s ease-out forwards;
+  }
+  @keyframes counterPulse {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  .stat-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: rgba(255,255,255,.75);
+  }
+  
+  .journey-step.l2 { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); }
+  .journey-step.l3 { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+  .journey-arrow { font-size: 22px; color: #475569; margin: 0 8px; }
+  .journey-level-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; opacity: .8; margin-bottom: 4px;
+  }
+  .journey-level-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 700;
+  }
+  .journey-level-tag { font-size: 11px; opacity: .85; margin-top: 2px; }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── SECTION ── */
+  .section { padding: 56px 48px; position: relative; }
+  .section.l1-section { background: linear-gradient(180deg, #fff3ec 0%, #ffe7d8 100%); }
+  .section.l2-section { background: linear-gradient(180deg, #f6e6f5 0%, #f3d8f2 100%); }
+  .section.l3-section { background: linear-gradient(180deg, #fff5e8 0%, #ffe8d6 100%); }
+  .section.badge-section { background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%); }
+  .section.outcomes-section { background: #0f172a; color: white; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 20px; margin-bottom: 40px;
+  }
+  .level-badge-big {
+    width: 72px; height: 72px; border-radius: 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; flex-shrink: 0; color: white;
+  }
+  .level-badge-big .lbn-num { font-size: 28px; font-weight: 800; line-height: 1; }
+  .lbb-bronze { background: linear-gradient(135deg, var(--bronze), var(--bronze-dark)); }
+  .lbb-blue   { background: linear-gradient(135deg, var(--blue),   var(--blue-dark)); }
+  .lbb-gold   { background: linear-gradient(135deg, var(--gold),   var(--gold-dark)); }
+
+  .section-title-block h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700;
+  }
+  .section-title-block p { font-size: 14px; color: var(--light); margin-top: 4px; }
+  .level-tagline { font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .l1-section .level-tagline { color: var(--bronze-dark); }
+  .l2-section .level-tagline { color: var(--blue-dark); }
+  .l3-section .level-tagline { color: var(--gold-dark); }
+
+  /* ── INFO PILLS ── */
+  .info-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+  .info-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 14px;
+    font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .info-pill .pill-label { color: var(--light); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .info-pill .pill-value { font-weight: 600; }
+  .pill-bronze .pill-value { color: var(--bronze-dark); }
+  .pill-blue   .pill-value { color: var(--blue-dark); }
+  .pill-gold   .pill-value { color: var(--gold-dark); }
+
+  /* ── SECTION LABEL (divider heading) ── */
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .sl-bronze { color: var(--bronze); }
+  .sl-blue   { color: var(--blue); }
+  .sl-gold   { color: var(--gold-dark); }
+
+  /* ── TRACK WRAPPER (full-width block per track) ── */
+  .track-block {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    margin-bottom: 32px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .track-block:hover { box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+
+  .section-toggle {
+    width: 100%; display: inline-flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--dark);
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    transition: transform .2s, border-color .2s, box-shadow .2s, color .2s;
+  }
+  .section-toggle::after {
+    content: '▾'; font-size: 18px; transition: transform .2s ease;
+  }
+  .collapsible-section.collapsed .section-toggle::after { transform: rotate(-90deg); }
+  .collapsible-section.collapsed .section-content { display: none; }
+
+  .faq-section .section-header {
+    flex-wrap: wrap; align-items: flex-start;
+  }
+  .faq-section .section-title-block p { color: var(--mid); margin-top: 8px; }
+  .faq-meta { font-size: 13px; color: var(--mid); font-style: italic; margin-bottom: 22px; }
+  .faq-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 22px; margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.04);
+  }
+  .faq-card summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; font-size: 15px; font-weight: 700; color: var(--dark);
+  }
+  .faq-card summary::-webkit-details-marker { display: none; }
+  .faq-card[open] { border-color: var(--blue); }
+  .faq-answer { margin-top: 12px; font-size: 14px; color: var(--mid); line-height: 1.75; }
+  .faq-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  .faq-table th, .faq-table td { border: 1px solid var(--border); padding: 10px 12px; }
+  .faq-table th { background: var(--blue-light); color: var(--blue-dark); text-align: left; }
+  .faq-table td { vertical-align: top; }
+
+  .track-header {
+    padding: 18px 24px 14px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .track-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .ti-bronze { background: var(--bronze-light); }
+  .ti-blue   { background: var(--blue-light); }
+  .ti-gold   { background: var(--gold-light); }
+
+  .track-title  { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; }
+  .track-sub    { font-size: 13px; color: var(--light); margin-top: 2px; }
+  .track-number {
+    margin-left: auto; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .tn-blue { background: var(--blue-light); color: var(--blue-dark); }
+
+  /* ── COURSE TABLE inside track block ── */
+  .course-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .course-table th {
+    text-align: left; padding: 10px 20px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--light);
+    background: #f8fafc; border-bottom: 1px solid var(--border);
+  }
+  .course-table td {
+    padding: 11px 20px; border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .course-table tr:last-child td { border-bottom: none; }
+  .course-table tr:hover td { background: #f8fafc; }
+
+  .course-code-pill {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cp-bronze { background: var(--bronze-light); color: var(--bronze-dark); }
+  .cp-blue   { background: var(--blue-light);   color: var(--blue-dark); }
+  .cp-gold   { background: var(--gold-light);   color: var(--gold-dark); }
+
+  .course-name { font-weight: 500; }
+  .free-tag {
+    font-size: 10px; font-weight: 700; color: #16a34a;
+    background: #dcfce7; padding: 2px 7px; border-radius: 6px;
+  }
+  .shared-tag {
+    font-size: 10px; font-weight: 700; color: #7c3aed;
+    background: #ede9fe; padding: 2px 7px; border-radius: 6px;
+  }
+  .entry-tag {
+    font-size: 10px; font-weight: 700; color: #0369a1;
+    background: #e0f2fe; padding: 2px 7px; border-radius: 6px;
+  }
+
+  .track-footer {
+    padding: 13px 24px; background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .track-badge-earned {
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .bd-bronze { background: var(--bronze); }
+  .bd-blue   { background: var(--blue); }
+  .bd-gold   { background: var(--gold); }
+
+  /* ── FLOWCHART (Character Design + Animation) ── */
+  .flowchart {
+    padding: 24px 28px; background: #f8fafc;
+    border-top: 1px solid var(--border);
+  }
+  .flowchart-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--light); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .flowchart-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .fc-start { text-align: center; margin-bottom: 10px; }
+  .fc-node {
+    display: inline-block; background: var(--dark); color: white;
+    font-size: 13px; font-weight: 600; padding: 11px 22px; border-radius: 10px;
+  }
+
+  .fc-branches { display: grid; gap: 16px; margin-top: 8px; }
+  .fc-branches-2col { grid-template-columns: 1fr 1fr; }
+  .fc-branches-3col { grid-template-columns: 1fr 1fr 1fr; }
+
+  .fc-branch {
+    background: white; border-radius: 12px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .fc-branch-header {
+    padding: 10px 16px; font-size: 12px; font-weight: 700;
+    text-align: center; letter-spacing: .5px;
+  }
+  .fc-bh-blue   { background: var(--blue-light); color: var(--blue-dark); }
+  .fc-bh-purple { background: #ede9fe; color: #7c3aed; }
+  .fc-bh-teal   { background: #ccfbf1; color: #0f766e; }
+  .fc-bh-gray   { background: #f1f5f9; color: var(--light); }
+  .fc-bh-pink   { background: #fce7f3; color: #be185d; }
+
+  .fc-branch-body { padding: 12px 16px; }
+  .fc-stage {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 0;
+  }
+  .fc-stage + .fc-stage { border-top: 1px solid var(--border); }
+  .fc-stage-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0; color: white;
+  }
+  .sn-blue   { background: var(--blue); }
+  .sn-purple { background: #7c3aed; }
+  .sn-teal   { background: #0f766e; }
+  .sn-pink   { background: #be185d; }
+
+  .fc-stage-info .fc-stage-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--light);
+  }
+  .fc-stage-info .fc-stage-course { font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .fc-stage-info .fc-stage-code   { font-size: 11px; color: var(--light); margin-top: 1px; }
+
+  .fc-shared-box {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1px solid #c4b5fd; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 16px;
+  }
+  .fc-shared-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: #4c1d95; margin-bottom: 10px;
+  }
+  .fc-shared-items { display: flex; gap: 10px; flex-wrap: wrap; }
+  .fc-shared-item {
+    background: white; border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 6px 12px; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .fc-converge { text-align: center; margin-top: 18px; }
+  .fc-converge-arrow { font-size: 20px; color: var(--light); margin-bottom: 6px; }
+  .fc-outcome {
+    display: inline-block; padding: 11px 26px;
+    border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: .5px;
+  }
+  .fo-blue { background: var(--blue-light); color: var(--blue-dark); border: 2px solid var(--blue); }
+  .fo-gold { background: var(--gold-light); color: var(--gold-dark); border: 2px solid var(--gold); }
+
+  .future-tag {
+    font-size: 10px; font-weight: 700; color: #64748b;
+    background: #f1f5f9; padding: 2px 7px; border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* ── SHARED CORE BOX ── */
+  .shared-core-box {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1px solid #c4b5fd; border-radius: 14px;
+    padding: 20px 24px; margin-top: 8px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .shared-core-icon {
+    width: 44px; height: 44px; background: #7c3aed;
+    border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .shared-core-content h4 { font-size: 14px; font-weight: 700; color: #4c1d95; }
+  .shared-core-content p  { font-size: 12px; color: #6d28d9; margin-top: 6px; line-height: 1.6; }
+
+  /* ── LEVEL 3 DETAIL TABLE ── */
+  .l3-tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .l3-detail-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .l3-detail-table tr { border-top: 1px solid var(--border); }
+  .l3-detail-table tr:first-child { border-top: none; }
+  .l3-detail-table td { padding: 8px 0; vertical-align: top; }
+  .l3-detail-table td:first-child {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--light); width: 120px; padding-right: 12px;
+  }
+  .l3-detail-table td:last-child { font-weight: 500; }
+
+  /* ── BADGE SYSTEM ── */
+  .badge-tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+  .badge-tier-card {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .btc-header { padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .btc-header-bronze { background: var(--bronze-light); }
+  .btc-header-blue   { background: var(--blue-light); }
+  .btc-header-gold   { background: var(--gold-light); }
+  .btc-tier-num {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; color: white; flex-shrink: 0;
+  }
+  .ttn-bronze { background: var(--bronze); }
+  .ttn-blue   { background: var(--blue); }
+  .ttn-gold   { background: var(--gold-dark); }
+  .btc-tier-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; }
+  .btc-tier-sub   { font-size: 11px; color: var(--light); }
+  .btc-body { padding: 16px 20px; }
+  .badge-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 0; border-top: 1px solid var(--border); font-size: 13px;
+  }
+  .badge-row:first-child { border-top: none; }
+  .badge-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .bi-bronze { background: var(--bronze-light); }
+  .bi-blue   { background: var(--blue-light); }
+  .bi-gold   { background: var(--gold-light); }
+  .bi-silver { background: #f1f5f9; }
+  .badge-info .badge-name { font-weight: 700; font-size: 13px; }
+  .badge-info .badge-desc { font-size: 11px; color: var(--light); }
+
+  .badge-progression {
+    background: var(--dark); color: white;
+    border-radius: 14px; padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-around;
+    flex-wrap: wrap; gap: 16px; margin-top: 8px;
+  }
+  .bp-step { display: flex; align-items: center; gap: 12px; }
+  .bp-step-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .bp-step-text .bp-label { font-size: 11px; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase; }
+  .bp-step-text .bp-value { font-size: 14px; font-weight: 700; }
+  .bp-arrow { font-size: 24px; color: #475569; }
+
+  /* ── OUTCOMES ── */
+  .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .outcome-col h3 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .outcome-item { padding: 14px 0; border-top: 1px solid rgba(255,255,255,.1); }
+  .outcome-item:first-of-type { border-top: none; }
+  .outcome-area { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .outcome-desc { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+
+  /* ── HIGHLIGHT STRIP ── */
+  .highlight-strip {
+    background: var(--dark); color: white; border-radius: 10px;
+    padding: 12px 20px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 32px;
+  }
+  .hs-gold { background: var(--gold-dark); }
+  .hs-icon { font-size: 18px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0f172a; color: #64748b;
+    padding: 24px 48px; text-align: center;
+    border-top: 1px solid #1e293b; font-size: 12px;
+  }
+  .footer span { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .section { padding: 40px 24px; }
+    .hero { padding: 40px 24px 36px; }
+    .l3-tracks-grid, .badge-tier-grid, .outcomes-grid { grid-template-columns: 1fr; }
+    .fc-branches-2col, .fc-branches-3col { grid-template-columns: 1fr; }
+    .journey-arrow { display: none; }
+    .badge-progression { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .info-pills { gap: 8px; }
+    .info-pill { font-size: 12px; }
+    .course-table { font-size: 12px; }
+    .course-table td, .course-table th { padding: 9px 12px; }
+  }
+
+  /* ── COURSE DETAILS MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+  .modal-content {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+  .modal-header {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    padding: 24px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .modal-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .modal-header .course-code {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+  }
+  .modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .modal-body {
+    padding: 24px;
+  }
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+  .detail-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .detail-icon.sessions {
+    background: #dbeafe;
+    color: #0369a1;
+  }
+  .detail-icon.hours {
+    background: #fce7f3;
+    color: #be185d;
+  }
+  .detail-icon.price {
+    background: #d1fae5;
+    color: #059669;
+  }
+  .detail-info h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin: 0 0 6px 0;
+  }
+  .detail-info p {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0;
+  }
+  .modal-footer {
+    padding: 16px 24px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 16px 16px;
+    text-align: center;
+  }
+  .enroll-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    padding: 12px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .enroll-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(106, 31, 110, 0.3);
+  }
+  .course-name-clickable {
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .course-name-clickable:hover {
+    color: var(--blue);
+  }
+  .course-table tbody tr:hover {
+    background: #f8fafc;
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ══════════════════════════════
+     HERO HEADER
+══════════════════════════════ -->
+<header class="hero">
+  <div class="hero-nav-links">
+    <a href="#program-outcomes" class="hero-nav-link" title="Jump to Program Outcomes">🎯</a>
+    <a href="#badge-system" class="hero-nav-link" title="Jump to Badge System">🏅</a>
+  </div>
+  <div class="hero-tags">
+    <span class="hero-tag">Cordillera School of Digital Arts</span>
+    <span class="hero-tag">#CreatedToCreate</span>
+    <span class="hero-tag">#LevelUpYourArt</span>
+  </div>
+  <h1>CSDA: <span>Unlocked</span></h1>
+  <p class="hero-sub">Created to Create — Online. Leveled. Yours.</p>
+  <p class="hero-sub" style="font-size: 14px; opacity: 0.9; margin-bottom: 32px;">A structured, progressive framework that takes you from first brushstroke to professional, industry-ready creator.</p>
+  <div class="journey-bar">
+    <a href="#level-1" class="journey-step l1">
+      <span class="journey-level-num">Level 1</span>
+      <span class="journey-level-name">🎨 Foundations</span>
+      <span class="journey-level-tag">Start Your Journey</span>
+    </a>
+    <span class="journey-arrow">→</span>
+    <a href="#level-2" class="journey-step l2">
+      <span class="journey-level-num">Level 2</span>
+      <span class="journey-level-name">⚡ Hero</span>
+      <span class="journey-level-tag">Find Your Path</span>
+    </a>
+    <span class="journey-arrow">→</span>
+    <a href="#level-3" class="journey-step l3">
+      <span class="journey-level-num">Level 3</span>
+      <span class="journey-level-name">🏆 Master Class</span>
+      <span class="journey-level-tag">Launch Your Career</span>
+    </a>
+  </div>
+  
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Learning Levels</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Specialized Tracks</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">28+</div>
+      <div class="stat-label">Courses & Modules</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">9</div>
+      <div class="stat-label">Achievement Badges</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Program Outcomes</div>
+    </div>
+  </div>
+</header>
+  <div class="section-control-bar">
+    <button type="button" class="section-control expand-all">Expand all sections</button>
+    <button type="button" class="section-control collapse-all">Collapse all sections</button>
+  </div>
+
+<!-- ══════════════════════════════
+     LEVEL 1 — FOUNDATIONS
+══════════════════════════════ -->
+<section id="level-1" class="section l1-section collapsible-section">
+  <div class="container">
+    <button type="button" class="section-toggle" aria-expanded="true">Level 1 — Foundations</button>
+    <div class="section-content">
+    <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <div class="section-header">
+      <div class="level-badge-big lbb-bronze">
+        <span>LEVEL</span><span class="lbn-num">1</span>
+      </div>
+      <div class="section-title-block">
+        <h2>🎨 Foundations</h2>
+        <p class="level-tagline">"Start Your Journey"</p>
+        <p>Entry-level classes open to all. No prior experience required.</p>
+      </div>
+    </div>
+
+    <div class="info-pills">
+      <div class="info-pill pill-bronze"><div><div class="pill-label">Format</div><div class="pill-value">Essential Classes</div></div></div>
+      <div class="info-pill pill-bronze"><div><div class="pill-label">Sessions per Class</div><div class="pill-value">5 Sessions</div></div></div>
+      <div class="info-pill pill-bronze"><div><div class="pill-label">Entry Requirement</div><div class="pill-value">Open to All</div></div></div>
+      <div class="info-pill pill-bronze"><div><div class="pill-label">Target Learner</div><div class="pill-value">Beginners &amp; Curious Learners</div></div></div>
+      <div class="info-pill pill-bronze"><div><div class="pill-label">Credential</div><div class="pill-value">Foundation Badge + Foundations Level Badge</div></div></div>
+    </div>
+
+    <!-- FDN TRACK -->
+    <div class="section-label sl-bronze">Track 1 — FDN Track: Foundational Arts</div>
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-bronze">🖌️</div>
+        <div>
+          <div class="track-title">FDN Track — Foundational Arts</div>
+          <div class="track-sub">Core drawing, painting &amp; figure study skills</div>
+        </div>
+        <span class="track-number tn-blue" style="background:var(--bronze-light);color:var(--bronze-dark);">Level 1</span>
+      </div>
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">Code</th>
+            <th>Course Title</th>
+            <th style="width:140px;">Badge Earned</th>
+            <th style="width:80px;">Tag</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">FDN 101</span></td>
+            <td class="course-name">Digital Painting Fundamentals</td>
+            <td>Foundation Badge</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">FDN 102</span></td>
+            <td class="course-name">Dynamic Figures: Anatomy for Artists</td>
+            <td>Foundation Badge</td>
+            <td><span class="shared-tag">Core</span></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">FDN 103</span></td>
+            <td class="course-name">Dynamic Illustration</td>
+            <td>Explorer Badge</td>
+            <td><span class="free-tag">FREE</span></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">PIN 101</span></td>
+            <td class="course-name">Pintura: Watercolor</td>
+            <td>Foundation Badge</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">PIN 102</span></td>
+            <td class="course-name">Pintura: Acrylic</td>
+            <td>Foundation Badge</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">PIN 103</span></td>
+            <td class="course-name">Pintura: Coffee Painting</td>
+            <td>Foundation Badge</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">PIN 104</span></td>
+            <td class="course-name">Pintura: Oil Painting</td>
+            <td>Foundation Badge</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">PIN 105</span></td>
+            <td class="course-name">Pintura: Gouache</td>
+            <td>Foundation Badge</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-bronze"></div>
+          FDN Track Badge — Complete all FDN track courses
+        </div>
+        <span style="font-size:12px;color:var(--light);">PIN 101–105: Collectible medium series — complete all 5 to unlock track badge</span>
+      </div>
+    </div>
+
+    <!-- CMA TRACK -->
+    <div class="section-label sl-bronze">Track 2 — CMA Track: Creative Media &amp; Arts</div>
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-bronze">🖥️</div>
+        <div>
+          <div class="track-title">CMA Track — Creative Media &amp; Arts</div>
+          <div class="track-sub">Design, branding, motion &amp; video — strongest employability block at Level 1</div>
+        </div>
+        <span class="track-number tn-blue" style="background:var(--bronze-light);color:var(--bronze-dark);">Level 1</span>
+      </div>
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">Code</th>
+            <th>Course Title</th>
+            <th style="width:160px;">Badge Earned</th>
+            <th style="width:120px;">Narrative Arc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">CMA 101</span></td>
+            <td class="course-name">Mastering Graphic Design: Brand Identity</td>
+            <td>Foundation Badge</td>
+            <td style="font-size:11px;color:var(--light);">① Branding</td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">CMA 102</span></td>
+            <td class="course-name">Logo Design: Creating Icons with Impact</td>
+            <td>Foundation Badge</td>
+            <td style="font-size:11px;color:var(--light);">② Logo</td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">CMA 103</span></td>
+            <td class="course-name">Graphic Design for Social Media — Beyond Photoshop</td>
+            <td>Foundation Badge</td>
+            <td style="font-size:11px;color:var(--light);">③ Social Media</td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">CMA 104</span></td>
+            <td class="course-name">Motion Graphics</td>
+            <td>Foundation Badge</td>
+            <td style="font-size:11px;color:var(--light);">④ Motion</td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-bronze">CMA 105</span></td>
+            <td class="course-name">Video Editing</td>
+            <td>Foundation Badge</td>
+            <td style="font-size:11px;color:var(--light);">⑤ Video</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-bronze"></div>
+          CMA Track Badge — Complete all 5 CMA courses
+        </div>
+        <span style="font-size:12px;color:var(--light);">Ideal entry for business owners, content creators &amp; career-shifters</span>
+      </div>
+    </div>
+
+    <!-- Shared Core L1 -->
+    <div class="shared-core-box">
+      <div class="shared-core-icon">🔗</div>
+      <div class="shared-core-content">
+        <h4>Shared Core Element — FDN 102: Dynamic Figures: Anatomy for Artists</h4>
+        <p>Required before advancing to Level 2. Students who can demonstrate competency through an approved portfolio evidence submission may satisfy this requirement without retaking the class. Portfolio review required.</p>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     LEVEL 2 — HERO
+══════════════════════════════ -->
+<section id="level-2" class="section l2-section collapsible-section">
+  <div class="container">
+    <button type="button" class="section-toggle" aria-expanded="true">Level 2 — Hero</button>
+    <div class="section-content">
+    <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <div class="section-header">
+      <div class="level-badge-big lbb-blue">
+        <span>LEVEL</span><span class="lbn-num">2</span>
+      </div>
+      <div class="section-title-block">
+        <h2>⚡ Hero</h2>
+        <p class="level-tagline">"Find Your Path"</p>
+        <p>Specialized, stackable, microcredentialable tracks. Choose your creative discipline.</p>
+      </div>
+    </div>
+
+    <div class="info-pills">
+      <div class="info-pill pill-blue"><div><div class="pill-label">Format</div><div class="pill-value">Specialized — Stackable</div></div></div>
+      <div class="info-pill pill-blue"><div><div class="pill-label">Sessions per Class</div><div class="pill-value">10–15 Sessions</div></div></div>
+      <div class="info-pill pill-blue"><div><div class="pill-label">Entry Requirement</div><div class="pill-value">Level 1 or Demonstrated Skills</div></div></div>
+      <div class="info-pill pill-blue"><div><div class="pill-label">Credential</div><div class="pill-value">Hero Badge + Track Badge + Hero Level Badge</div></div></div>
+      <div class="info-pill pill-blue"><div><div class="pill-label">Special Feature</div><div class="pill-value">✨ Microcredentialable</div></div></div>
+    </div>
+
+    <!-- ─────────────────────────────
+         TRACK 1: ILLUSTRATION
+    ───────────────────────────── -->
+    <div class="section-label sl-blue">Track 1 — Illustration</div>
+
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-blue">🖊️</div>
+        <div>
+          <div class="track-title">Track 1: Illustration</div>
+          <div class="track-sub">Editorial illustration, concept art, splash art &amp; comics</div>
+        </div>
+        <span class="track-number tn-blue">Track 1 of 3</span>
+      </div>
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">Code</th>
+            <th>Course Title</th>
+            <th style="width:150px;">Badge Earned</th>
+            <th style="width:100px;">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="course-code-pill cp-blue">FDN 102</span></td>
+            <td class="course-name">Dynamic Figures: Anatomy for Artists</td>
+            <td>Hero Course Badge</td>
+            <td><span class="entry-tag">Entry Req.</span></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-blue">FDN 103</span></td>
+            <td class="course-name">Dynamic Illustration</td>
+            <td>Explorer Badge</td>
+            <td><span class="free-tag">FREE</span></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-blue">CAC 103</span></td>
+            <td class="course-name">Comics! From Traditional to Digital — Ink &amp; Layouts</td>
+            <td>Hero Course Badge</td>
+            <td><span class="shared-tag">Shared</span></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-blue">HO 107</span></td>
+            <td class="course-name">Design for Splash Art &amp; Trading Card Games</td>
+            <td>Hero Course Badge</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-blue"></div>
+          Illustration Track Badge (Tier 2) — Complete all Illustration Track courses
+        </div>
+        <span style="font-size:12px;color:var(--light);">FDN 103 FREE = top-of-funnel lead for this track</span>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────
+         TRACK 2: CHARACTER DESIGN
+    ───────────────────────────── -->
+    <div class="section-label sl-blue">Track 2 — Character Design (3-Stage Pipeline)</div>
+
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-blue">🎭</div>
+        <div>
+          <div class="track-title">Track 2: Character Design</div>
+          <div class="track-sub">3-stage pipeline — select your animation path at enrollment; all stages follow that path</div>
+        </div>
+        <span class="track-number tn-blue">Track 2 of 3</span>
+      </div>
+
+      <!-- Path Selection Flowchart -->
+      <div class="flowchart">
+        <div class="flowchart-title">Path Selection Flowchart</div>
+
+        <div class="fc-start" style="margin-bottom:12px;">
+          <span class="fc-node">🚦 What type of animation interests you?</span>
+        </div>
+        <div style="text-align:center;font-size:22px;color:#94a3b8;margin-bottom:12px;">↓</div>
+
+        <div class="fc-branches fc-branches-3col">
+
+          <!-- 2D / Anime Path -->
+          <div class="fc-branch">
+            <div class="fc-branch-header fc-bh-blue">2D / Traditional / Anime Path</div>
+            <div class="fc-branch-body">
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-blue">1</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 1 — Character Design</div>
+                  <div class="fc-stage-course">Character Design for Game &amp; Animation (2D)</div>
+                  <div class="fc-stage-code">HO 102</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-blue">2</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 2 — Rigging</div>
+                  <div class="fc-stage-course">Animation-Ready! Character Design to Rigging (2D)</div>
+                  <div class="fc-stage-code">HO 105</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-blue">3</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 3 — Animation (Choose Style)</div>
+                  <div class="fc-stage-course">Traditional/Anime → ANM 101<br>Japanese Anime → HO 106<br>Cutout/Puppet → ANM 103</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2D Cutout Path -->
+          <div class="fc-branch">
+            <div class="fc-branch-header fc-bh-purple">2D Cutout / Puppet Path</div>
+            <div class="fc-branch-body">
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-purple">1</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 1 — Character Design</div>
+                  <div class="fc-stage-course">Character Design for Game &amp; Animation (2D)</div>
+                  <div class="fc-stage-code">HO 102</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-purple">2</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 2 — Rigging</div>
+                  <div class="fc-stage-course">Animation-Ready! Character Design to Rigging (2D)</div>
+                  <div class="fc-stage-code">HO 105</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-purple">3</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 3 — Animation</div>
+                  <div class="fc-stage-course">Desktop Animation with Adobe Animate</div>
+                  <div class="fc-stage-code">ANM 103</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Path -->
+          <div class="fc-branch">
+            <div class="fc-branch-header fc-bh-teal">3D Animation Path</div>
+            <div class="fc-branch-body">
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-teal">1</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 1 — Character Design</div>
+                  <div class="fc-stage-course">Character Design for Game &amp; Animation (3D)</div>
+                  <div class="fc-stage-code">3D 101</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-teal">2</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 2 — Rigging</div>
+                  <div class="fc-stage-course">Animation-Ready! Character Design to Rigging (3D)</div>
+                  <div class="fc-stage-code">3D 102</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-teal">3</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Stage 3 — Animation</div>
+                  <div class="fc-stage-course">3D Animation</div>
+                  <div class="fc-stage-code">3D 103</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /fc-branches -->
+
+        <div class="fc-converge">
+          <div class="fc-converge-arrow">↓</div>
+          <span class="fc-outcome fo-blue">🏅 Character Design Track Badge (Tier 2) — All Paths</span>
+        </div>
+      </div>
+      <!-- /flowchart -->
+
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-blue"></div>
+          Character Design Track Badge (Tier 2) — Complete all 3 pipeline stages on chosen path
+        </div>
+        <span style="font-size:12px;color:var(--light);">Path selection at enrollment — advising required</span>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────
+         TRACK 3: WORLD BUILDING
+    ───────────────────────────── -->
+    <div class="section-label sl-blue">Track 3 — World Building</div>
+
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-blue">🌍</div>
+        <div>
+          <div class="track-title">Track 3: World Building</div>
+          <div class="track-sub">Background art, environment design &amp; narrative visual storytelling</div>
+        </div>
+        <span class="track-number tn-blue">Track 3 of 3</span>
+      </div>
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">Code</th>
+            <th>Course Title</th>
+            <th style="width:150px;">Badge Earned</th>
+            <th style="width:100px;">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="course-code-pill cp-blue">HO 103</span></td>
+            <td class="course-name">Art of Worldbuilding: Storytelling with Backgrounds for Animation &amp; Concept Art</td>
+            <td>Hero Course Badge</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-blue">CAC 103</span></td>
+            <td class="course-name">Comics! From Traditional to Digital — Ink &amp; Layouts</td>
+            <td>Hero Course Badge</td>
+            <td><span class="shared-tag">Shared</span></td>
+          </tr>
+          <tr>
+            <td><span class="course-code-pill cp-blue">HO 104</span></td>
+            <td class="course-name">Comics! From Traditional to Digital — Ink: Bookreative Special!</td>
+            <td>Hero Course Badge</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-blue"></div>
+          World Building Track Badge (Tier 2) — Complete all World Building Track courses
+        </div>
+        <span style="font-size:12px;color:var(--light);">Note: Thinnest L2 track — additional course recommended in future update</span>
+      </div>
+    </div>
+
+    <!-- Shared Core Elements L2 -->
+    <div class="shared-core-box">
+      <div class="shared-core-icon">🔗</div>
+      <div class="shared-core-content">
+        <h4>Shared Core Elements — Level 2</h4>
+        <p>
+          <strong>FDN 102 — Dynamic Figures: Anatomy for Artists</strong><br>
+          Entry requirement for the Illustration Track. Portfolio submission may substitute — portfolio review required before track enrollment.
+        </p>
+        <p style="margin-top:10px;">
+          <strong>CAC 103 — Comics! From Traditional to Digital — Ink &amp; Layouts</strong><br>
+          Cross-track shared requirement for both Illustration Track and World Building Track. Completing CAC 103 in either track satisfies the requirement for both, provided the student submits an approved portfolio evidence tool confirming applied competency. No retake required.
+        </p>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     LEVEL 3 — MASTER CLASS
+══════════════════════════════ -->
+<section id="level-3" class="section l3-section collapsible-section">
+  <div class="container">
+    <button type="button" class="section-toggle" aria-expanded="true">Level 3 — Master Class</button>
+    <div class="section-content">
+    <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <div class="section-header">
+      <div class="level-badge-big lbb-gold">
+        <span>LEVEL</span><span class="lbn-num">3</span>
+      </div>
+      <div class="section-title-block">
+        <h2>🏆 Master Class</h2>
+        <p class="level-tagline">"Launch Your Career"</p>
+        <p>4-month, portfolio-driven, studio-style intensive — the only path to the CSDA Grad Show.</p>
+      </div>
+    </div>
+
+    <div class="highlight-strip hs-gold">
+      <span class="hs-icon">⭐</span>
+      Students may enter Level 3 directly from any level if their portfolio qualifies — no mandatory prior level completion required.
+    </div>
+
+    <div class="info-pills">
+      <div class="info-pill pill-gold"><div><div class="pill-label">Format</div><div class="pill-value">Full Intensive — Studio Style</div></div></div>
+      <div class="info-pill pill-gold"><div><div class="pill-label">Duration</div><div class="pill-value">4 Months / 18 Weeks</div></div></div>
+      <div class="info-pill pill-gold"><div><div class="pill-label">Weekly Hours</div><div class="pill-value">8 Hours per Track</div></div></div>
+      <div class="info-pill pill-gold"><div><div class="pill-label">Schedule</div><div class="pill-value">Mon / Wed / Fri</div></div></div>
+      <div class="info-pill pill-gold"><div><div class="pill-label">Entry</div><div class="pill-value">Portfolio-Based</div></div></div>
+      <div class="info-pill pill-gold"><div><div class="pill-label">Exclusive</div><div class="pill-value">🎓 Only path to CSDA Grad Show</div></div></div>
+    </div>
+
+    <!-- TRACK 1: BRANDS BY COLLAB -->
+    <div class="section-label sl-gold">Track 1 — Brands by Collab</div>
+
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-gold">🏢</div>
+        <div>
+          <div class="track-title">Track 1: Brands by Collab</div>
+          <div class="track-sub">"Create for Real Clients. Experience the agency before you join one."</div>
+        </div>
+        <span class="track-number tn-blue" style="background:var(--gold-light);color:var(--gold-dark);">Track 1 of 3</span>
+      </div>
+      <div style="padding:20px 24px;">
+        <table class="l3-detail-table">
+          <tr><td>Core Goal</td><td>Think and work like brand and visual communicators</td></tr>
+          <tr><td>Focus Areas</td><td>Brand identity, logo systems, taglines &amp; visual language; social media assets, posters &amp; promo visuals; simple motion graphics &amp; short video ideas as brand extensions</td></tr>
+          <tr><td>Capstone</td><td>Full brand identity system or collaborative commercial art project</td></tr>
+          <tr><td>Careers</td><td>Brand Designer · Art Director · Creative Agency Artist · Freelance Commercial Artist</td></tr>
+          <tr><td>Natural Pathway</td><td>From Level 1 CMA 101–105 block — a natural, marketable pipeline narrative</td></tr>
+        </table>
+      </div>
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-gold"></div>
+          Brands by Collab Track Badge (Tier 2)
+        </div>
+        <span style="font-size:12px;color:var(--light);">Student outcome: brand concept + key visuals + mock campaign — pitch-ready or case study-ready</span>
+      </div>
+    </div>
+
+    <!-- TRACK 2: CONTENT CREATION -->
+    <div class="section-label sl-gold">Track 2 — Content Creation</div>
+
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-gold">🎨</div>
+        <div>
+          <div class="track-title">Track 2: Content Creation</div>
+          <div class="track-sub">"Design the worlds other people want to live in."</div>
+        </div>
+        <span class="track-number tn-blue" style="background:var(--gold-light);color:var(--gold-dark);">Track 2 of 3</span>
+      </div>
+      <div style="padding:20px 24px;">
+        <table class="l3-detail-table">
+          <tr><td>Core Goal</td><td>Design compelling characters and worlds; present them as professional, story-driven, pitch-ready creative content</td></tr>
+          <tr><td>Focus Areas</td><td>Character design: silhouettes, read, poses, costumes; environment &amp; world design, mood boards, atmosphere; game &amp; animation storytelling: factions, lore &amp; visual pitches</td></tr>
+          <tr><td>Capstone</td><td>Full content creation portfolio spread with characters, world, and narrative pitch presentation</td></tr>
+          <tr><td>Careers</td><td>Concept Artist · Game Artist · Character Designer · Content Creator · Animation Pre-Production Artist</td></tr>
+          <tr><td>Natural Pathway</td><td>From Level 2 Character Design &amp; World Building Tracks</td></tr>
+        </table>
+      </div>
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-gold"></div>
+          Content Creation Track Badge (Tier 2)
+        </div>
+        <span style="font-size:12px;color:var(--light);">Narrative pitch component = powerful portfolio differentiator</span>
+      </div>
+    </div>
+
+    <!-- TRACK 3: ANIMATION -->
+    <div class="section-label sl-gold">Track 3 — Animation (Path Selection)</div>
+
+    <div class="track-block">
+      <div class="track-header">
+        <div class="track-icon ti-gold">🎬</div>
+        <div>
+          <div class="track-title">Track 3: Animation</div>
+          <div class="track-sub">Choose your specialization at enrollment — all paths share foundation modules</div>
+        </div>
+        <span class="track-number tn-blue" style="background:var(--gold-light);color:var(--gold-dark);">Track 3 of 3</span>
+      </div>
+
+      <div class="flowchart">
+        <div class="flowchart-title">Animation Path Selection Flowchart</div>
+
+        <!-- Shared Core First -->
+        <div class="fc-shared-box">
+          <div class="fc-shared-title">🔗 All Paths Begin With These Shared Core Elements</div>
+          <div class="fc-shared-items">
+            <div class="fc-shared-item">
+              <span style="color:var(--gold-dark);">★</span>
+              <span><strong>CD 101</strong> — Character Design (Early program — all tracks)</span>
+            </div>
+            <div class="fc-shared-item">
+              <span style="color:var(--gold-dark);">★</span>
+              <span><strong>P2P 101</strong> — Passion to Paycheck (Every Friday)</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:14px;">
+          <span class="fc-node" style="background:#1e293b;">Then select your animation specialization 👇</span>
+        </div>
+
+        <div class="fc-branches fc-branches-3col">
+
+          <!-- Japanese Anime -->
+          <div class="fc-branch">
+            <div class="fc-branch-header fc-bh-pink">🌸 Japanese Anime Path</div>
+            <div class="fc-branch-body">
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-pink" style="font-size:14px;">🎯</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Focus</div>
+                  <div class="fc-stage-course">Timing, acting &amp; performance in 2D; roughs → keyframes → clean → export; anime-style cleanup &amp; color</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-pink" style="font-size:14px;">📦</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Student Outcome</div>
+                  <div class="fc-stage-course">1–2 polished anime-style acting shots + short sequence for reel</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-pink" style="font-size:14px;">💼</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Careers</div>
+                  <div class="fc-stage-course">2D Animator · Anime Studio Artist · Motion Artist</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2D Cutout -->
+          <div class="fc-branch">
+            <div class="fc-branch-header fc-bh-blue">✂️ 2D Cutout / Puppet Path</div>
+            <div class="fc-branch-body">
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-blue" style="font-size:14px;">🎯</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Focus</div>
+                  <div class="fc-stage-course">Rigging body parts, joints &amp; facial features; animating cycles &amp; scenes; optimizing for reuse</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-blue" style="font-size:14px;">📦</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Student Outcome</div>
+                  <div class="fc-stage-course">Cutout short or sequence — character action or promo clip</div>
+                </div>
+              </div>
+              <div class="fc-stage">
+                <div class="fc-stage-num sn-blue" style="font-size:14px;">💼</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Careers</div>
+                  <div class="fc-stage-course">Cutout Animator · Motion Graphics Producer · Indie Animation Creator</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Future -->
+          <div class="fc-branch">
+            <div class="fc-branch-header fc-bh-gray">⏳ 3D Animation Path <span class="future-tag">Future Update</span></div>
+            <div class="fc-branch-body">
+              <div class="fc-stage">
+                <div class="fc-stage-num" style="background:#94a3b8;color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">⚙️</div>
+                <div class="fc-stage-info">
+                  <div class="fc-stage-label">Status</div>
+                  <div class="fc-stage-course" style="color:#64748b;">Reserved for a future program update. Do not promote publicly until fully defined.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /fc-branches -->
+
+        <div class="fc-converge">
+          <div class="fc-converge-arrow">↓</div>
+          <span class="fc-outcome fo-gold">🏅 Animation Track Badge (Tier 2) — earned on any active path</span>
+        </div>
+      </div>
+      <!-- /flowchart -->
+
+      <div class="track-footer">
+        <div class="track-badge-earned">
+          <div class="badge-dot bd-gold"></div>
+          Animation Track Badge (Tier 2) — Complete track on any active path
+        </div>
+        <span style="font-size:12px;color:var(--light);">Japanese Anime path recommended for lead marketing in the Cordillera region</span>
+      </div>
+    </div>
+
+    <!-- Shared Core L3 -->
+    <div class="shared-core-box">
+      <div class="shared-core-icon">🔗</div>
+      <div class="shared-core-content">
+        <h4>Shared Core Elements — Level 3 (All Tracks)</h4>
+        <p>
+          <strong>CD 101 — Character Design</strong><br>
+          Taught at the start of the Master Class. Ensures all students across all tracks produce strong, readable, on-model characters regardless of specialization.
+        </p>
+        <p style="margin-top:10px;">
+          <strong>P2P 101 — Passion to Paycheck</strong><br>
+          Every Friday throughout the program. Covers: finding clients &amp; studios, rates &amp; contracts, time management, pitching &amp; presenting work. Culminates in student pitch presentations.
+        </p>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     BADGE SYSTEM
+══════════════════════════════ -->
+<section id="badge-system" class="section badge-section collapsible-section">
+  <div class="container">
+    <button type="button" class="section-toggle" aria-expanded="true">Badge System</button>
+    <div class="section-content">
+
+    <div class="section-header">
+      <div style="width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🏅</div>
+      <div class="section-title-block">
+        <h2>Full Badge &amp; Credential System</h2>
+        <p>Three-tier gamified achievement — earn a badge for every course, track, and level you complete.</p>
+      </div>
+    </div>
+
+    <div class="badge-tier-grid">
+
+      <!-- TIER 1 -->
+      <div class="badge-tier-card">
+        <div class="btc-header btc-header-bronze">
+          <div class="btc-tier-num ttn-bronze">1</div>
+          <div>
+            <div class="btc-tier-title">Tier 1 — Course Badges</div>
+            <div class="btc-tier-sub">1 badge per individual course completed</div>
+          </div>
+        </div>
+        <div class="btc-body">
+          <div class="badge-row">
+            <div class="badge-icon bi-silver">🔍</div>
+            <div class="badge-info">
+              <div class="badge-name">Explorer Badge</div>
+              <div class="badge-desc">FDN 103 Dynamic Illustration (FREE) — entry into the badge ecosystem</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-bronze">🥉</div>
+            <div class="badge-info">
+              <div class="badge-name">Foundation Badge</div>
+              <div class="badge-desc">All Level 1 FDN &amp; CMA courses</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-blue">🔵</div>
+            <div class="badge-info">
+              <div class="badge-name">Hero Course Badge</div>
+              <div class="badge-desc">All Level 2 track courses</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-gold">⭐</div>
+            <div class="badge-info">
+              <div class="badge-name">Master Course Badge</div>
+              <div class="badge-desc">All Level 3 Master Class courses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="badge-tier-card">
+        <div class="btc-header btc-header-blue">
+          <div class="btc-tier-num ttn-blue">2</div>
+          <div>
+            <div class="btc-tier-title">Tier 2 — Track Badges</div>
+            <div class="btc-tier-sub">1 badge per full track completed</div>
+          </div>
+        </div>
+        <div class="btc-body">
+          <div class="badge-row">
+            <div class="badge-icon bi-bronze">✏️</div>
+            <div class="badge-info">
+              <div class="badge-name">FDN Track Badge</div>
+              <div class="badge-desc">Complete all FDN track courses (Level 1)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-bronze">🖥️</div>
+            <div class="badge-info">
+              <div class="badge-name">CMA Track Badge</div>
+              <div class="badge-desc">Complete CMA 101–105 (Level 1)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-blue">🖊️</div>
+            <div class="badge-info">
+              <div class="badge-name">Illustration Track Badge</div>
+              <div class="badge-desc">Complete all Illustration Track courses (Level 2)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-blue">🎭</div>
+            <div class="badge-info">
+              <div class="badge-name">Character Design Track Badge</div>
+              <div class="badge-desc">Complete all 3 pipeline stages on chosen path (Level 2)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-blue">🌍</div>
+            <div class="badge-info">
+              <div class="badge-name">World Building Track Badge</div>
+              <div class="badge-desc">Complete all World Building Track courses (Level 2)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-gold">🏢</div>
+            <div class="badge-info">
+              <div class="badge-name">Brands by Collab Track Badge</div>
+              <div class="badge-desc">Complete Brands by Collab track (Level 3)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-gold">🎨</div>
+            <div class="badge-info">
+              <div class="badge-name">Content Creation Track Badge</div>
+              <div class="badge-desc">Complete Content Creation track (Level 3)</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-gold">🎬</div>
+            <div class="badge-info">
+              <div class="badge-name">Animation Track Badge</div>
+              <div class="badge-desc">Complete Animation track — any active path (Level 3)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="badge-tier-card">
+        <div class="btc-header btc-header-gold">
+          <div class="btc-tier-num ttn-gold">3</div>
+          <div>
+            <div class="btc-tier-title">Tier 3 — Level Badges</div>
+            <div class="btc-tier-sub">1 badge per full level completed</div>
+          </div>
+        </div>
+        <div class="btc-body">
+          <div class="badge-row">
+            <div class="badge-icon bi-bronze">🛡️</div>
+            <div class="badge-info">
+              <div class="badge-name">Foundations Level Badge</div>
+              <div class="badge-desc">Complete desired Level 1 courses including FDN 102. Bronze Shield.</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-blue">✨</div>
+            <div class="badge-info">
+              <div class="badge-name">Hero Level Badge</div>
+              <div class="badge-desc">Complete a full Level 2 Track — all pipeline stages. Animated Blue Shield.</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-icon bi-gold" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">👑</div>
+            <div class="badge-info">
+              <div class="badge-name" style="color:var(--gold-dark);">Master Class Level Badge</div>
+              <div class="badge-desc" style="color:var(--gold-dark);font-weight:600;">4-month Master Class + Grad Show exhibit. Creator Badge— Premium Animated. Highest CSDA credential.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Badge Progression Strip -->
+    <div class="badge-progression">
+      <div class="bp-step">
+        <div class="bp-step-icon" style="background:#1e293b;">📘</div>
+        <div class="bp-step-text">
+          <div class="bp-label">Every Course</div>
+          <div class="bp-value">Tier 1 Course Badge</div>
+        </div>
+      </div>
+      <span class="bp-arrow">→</span>
+      <div class="bp-step">
+        <div class="bp-step-icon" style="background:#1e293b;">📗</div>
+        <div class="bp-step-text">
+          <div class="bp-label">Every Track</div>
+          <div class="bp-value">Tier 2 Track Badge</div>
+        </div>
+      </div>
+      <span class="bp-arrow">→</span>
+      <div class="bp-step">
+        <div class="bp-step-icon" style="background:#1e293b;">📕</div>
+        <div class="bp-step-text">
+          <div class="bp-label">Every Level</div>
+          <div class="bp-value">Tier 3 Level Badge</div>
+        </div>
+      </div>
+      <span class="bp-arrow">→</span>
+      <div class="bp-step">
+        <div class="bp-step-icon" style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));">👑</div>
+        <div class="bp-step-text">
+          <div class="bp-label">Level 3 Complete</div>
+          <div class="bp-value" style="color:var(--gold);">Creator Badge</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     OUTCOMES
+══════════════════════════════ -->
+<section id="program-outcomes" class="section outcomes-section collapsible-section">
+  <div class="container">
+    <button type="button" class="section-toggle" aria-expanded="true">Program Outcomes</button>
+    <div class="section-content">
+
+    <div class="section-header" style="margin-bottom:36px;">
+      <div style="width:72px;height:72px;border-radius:16px;background:rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🌏</div>
+      <div class="section-title-block">
+        <h2 style="color:white;">Program Outcomes &amp; Impact</h2>
+        <p style="color:#64748b;">What this program delivers — for students, for CSDA, and for the Cordillera.</p>
+      </div>
+    </div>
+
+    <div class="outcomes-grid">
+
+      <div class="outcome-col">
+        <h3>👩‍🎨 For Students</h3>
+        <div class="outcome-item">
+          <div class="outcome-area">Progressive Skill Building</div>
+          <div class="outcome-desc">Each level builds directly on the last — from fundamentals to professional studio-style output. No dead ends, no wasted learning.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Portfolio Transformation</div>
+          <div class="outcome-desc">Work at every level is shareable. By Level 3, students have one unified, pitch-ready portfolio piece per track.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Gamified Achievement</div>
+          <div class="outcome-desc">A tiered badge system makes progress visible, shareable, and motivating — course by course, track by track.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Career Readiness</div>
+          <div class="outcome-desc">Level 2 grads earn a Specialist Certificate. Level 3 grads leave with a Master Class Certificate, a pro portfolio piece, and real brief experience.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Flexible Entry</div>
+          <div class="outcome-desc">Students can enter at any level based on their existing portfolio — no single required starting point.</div>
+        </div>
+      </div>
+
+      <div class="outcome-col">
+        <h3>🏫 For CSDA</h3>
+        <div class="outcome-item">
+          <div class="outcome-area">Brand Positioning</div>
+          <div class="outcome-desc">Transforms CSDA from a workshop provider into a full creative education institution — the only serious animation school in the Cordilleras.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Student Retention</div>
+          <div class="outcome-desc">Level progression keeps students in the ecosystem — from a 5-session Foundation class all the way to the 4-month Master Class.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Community &amp; Social Proof</div>
+          <div class="outcome-desc">Each batch generates visible badges, portfolios, and showcases that fuel organic marketing and future recruitment.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Sponsorship &amp; CSR</div>
+          <div class="outcome-desc">Scholars and sponsors create real before/during/after stories usable in campaigns, reports, and grant applications.</div>
+        </div>
+      </div>
+
+      <div class="outcome-col">
+        <h3>🌏 For the Cordillera</h3>
+        <div class="outcome-item">
+          <div class="outcome-area">Talent Pipeline</div>
+          <div class="outcome-desc">Creates a steady stream of job-ready brand artists, concept artists, animators, and riggers at every skill tier — locally trained.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Industry Awareness</div>
+          <div class="outcome-desc">Level 3 capstone showcases become mini-industry events where sponsors and studios see what Cordillera creatives can produce.</div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-area">Regional Identity</div>
+          <div class="outcome-desc">A professionally credentialed creative arts program puts Baguio and the Cordilleras on the map as a legitimate creative talent hub.</div>
+        </div>
+      </div>
+
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     FAQ
+══════════════════════════════ -->
+<section id="faq" class="section faq-section collapsible-section">
+  <div class="container">
+    <div class="section-header">
+      
+      <button type="button" class="section-toggle" aria-expanded="true">Show / Hide FAQ</button>
+    </div>
+    <div class="section-content">
+      <div class="section-label sl-blue">A. THE PROGRAM</div>
+      <details open class="faq-card">
+        <summary><strong>A1. What is CSDA: Unlocked?</strong></summary>
+        <div class="faq-answer">CSDA: Unlocked is CSDA's restructured learning program — now online, gamified, and organized into <strong>3 progressive Levels:</strong> Foundations, Hero, and Master Class. Every course earns a badge, every track earns a credential, and every level builds toward a career. Whether you're a complete beginner or a working artist, there's a level for where you are right now.</div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>A2. Who is this for?</strong></summary>
+        <div class="faq-answer">Everyone who creates — or wants to. Beginners, hobbyists, students, career-shifters, working creatives, and serious artists ready for professional-level training. If you make things, this program was built for you.</div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>A3. Do I need to follow the levels in order?</strong></summary>
+        <div class="faq-answer">No. <strong>Portfolio-based entry applies to ALL levels and tracks</strong> — not just Level 3. If you can show us what you can do through a portfolio submission, you can enter at any level or track that matches your skill. We call this <strong>recognition of prior learning</strong> — your existing work already counts. Carry-over subjects are honored based on submitted portfolios, so you never have to start from zero if you don't need to.</div>
+      </details>
+
+      <div class="section-label sl-blue">B. ENROLLMENT</div>
+      <details class="faq-card">
+        <summary><strong>B1. How do I enroll?</strong></summary>
+        <div class="faq-answer">Enrollment is done through our <strong>Horizon One online app:</strong><br><a href="https://csda-horizon-one.vercel.app/">https://csda-horizon-one.vercel.app/</a><br>This is the official starting point for all enrollments across all levels. You can also reach us through the CSDA Facebook page for inquiries and guidance before enrolling.</div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>B2. Is there a free way to start?</strong></summary>
+        <div class="faq-answer">Yes — and it earns you a badge. <strong>FDN 103 Dynamic Illustration is completely free.</strong> Complete it and earn your <strong>Explorer Badge</strong> — the official entry point into the CSDA badge ecosystem. Free courses are continuously being added to the program, so stay tuned for more Explorer Badge opportunities.</div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>B3. Can I take classes online?</strong></summary>
+        <div class="faq-answer">Yes — and we strongly encourage it. CSDA: Unlocked is built to expand on our online platform, making quality creative education accessible wherever you are. Level 1 classes are the most flexible for remote learning. Level 2 and Level 3 include hybrid and online sessions depending on the track. Online students receive the <strong>same badges, credentials, and certificates</strong> as in-person students — no exceptions.</div>
+      </details>
+
+      <div class="section-label sl-blue">C. LEVELS &amp; TRACKS</div>
+      <details class="faq-card">
+        <summary><strong>C1. What are the 3 Levels?</strong></summary>
+        <div class="faq-answer">
+          <table class="faq-table">
+            <thead>
+              <tr><th>Level</th><th>Name</th><th>Best For</th><th>Duration</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Level 1</strong></td><td>Foundations</td><td>Beginners — zero experience needed</td><td>5 sessions per course</td></tr>
+              <tr><td><strong>Level 2</strong></td><td>Hero</td><td>Specialization — stackable, microcredentialable tracks</td><td>10–15 sessions per course</td></tr>
+              <tr><td><strong>Level 3</strong></td><td>Master Class</td><td>Professional-level, portfolio-driven intensive</td><td>4 months / 18 weeks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>C2. What tracks are available?</strong></summary>
+        <div class="faq-answer">
+          <table class="faq-table">
+            <thead>
+              <tr><th>Level</th><th>Tracks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Level 1</strong></td><td>FDN (Foundational Arts), CMA (Creative Media &amp; Arts)</td></tr>
+              <tr><td><strong>Level 2</strong></td><td>Illustration, Character Design (pipeline), World Building</td></tr>
+              <tr><td><strong>Level 3</strong></td><td>Brands by Collab, Content Creation, Animation</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>C3. What is the Character Design pipeline in Level 2?</strong></summary>
+        <div class="faq-answer">It&apos;s a 3-stage track — <strong>Character Design → Rigging → Animation.</strong> You choose your animation path at enrollment (2D/Anime, Japanese Anime, 2D Cutout, or 3D) and all your courses follow that path. You build a complete, connected skillset — not isolated classes.</div>
+      </details>
+
+      <div class="section-label sl-blue">D. BADGES &amp; CREDENTIALS</div>
+      <details class="faq-card">
+        <summary><strong>D1. How does the badge system work?</strong></summary>
+        <div class="faq-answer"><pre style="background:transparent;border:none;padding:0;margin:0;font-family:inherit;">Complete a course    →    Tier 1: Course Badge
+Complete a track     →    Tier 2: Track Badge
+Complete a level     →    Tier 3: Level Badge</pre>Every step earns something real, shareable, and yours forever.</div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>D2. What badges can I earn?</strong></summary>
+        <div class="faq-answer">
+          <table class="faq-table">
+            <thead>
+              <tr><th>Badge</th><th>How to Earn</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Explorer Badge</strong></td><td>Complete any FREE course (new free courses added regularly!)</td></tr>
+              <tr><td><strong>Foundation Badge</strong></td><td>Complete any Level 1 course</td></tr>
+              <tr><td><strong>Hero Course Badge</strong></td><td>Complete any Level 2 course</td></tr>
+              <tr><td><strong>Master Course Badge</strong></td><td>Complete any Level 3 course</td></tr>
+              <tr><td><strong>Track Badge</strong></td><td>Complete all courses in any track</td></tr>
+              <tr><td><strong>Hero Level Badge</strong></td><td>Complete a full Level 2 track</td></tr>
+              <tr><td><strong>Master Class Level Badge</strong></td><td>Complete the 4-month Master Class + Grad Show</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>D3. Are badges digital?</strong></summary>
+        <div class="faq-answer">Yes. All badges are digital and shareable on Facebook, LinkedIn, and other platforms. Show the world what you&apos;ve built. 🏅</div>
+      </details>
+
+      <div class="section-label sl-blue">E. COSTS, DISCOUNTS &amp; PERKS</div>
+      <details class="faq-card">
+        <summary><strong>E1. Are there discounts available?</strong></summary>
+        <div class="faq-answer">
+          <table class="faq-table">
+            <thead>
+              <tr><th>Discount Type</th><th>Who Qualifies</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>OFW Discount</strong></td><td>Overseas Filipino Workers and their immediate dependents</td></tr>
+              <tr><td><strong>PWD Discount</strong></td><td>Persons with Disability with valid PWD ID</td></tr>
+              <tr><td><strong>Bundle Discount</strong></td><td>Students enrolling in multiple courses or tracks in one term</td></tr>
+              <tr><td><strong>Personnel Discount</strong></td><td>CSDA staff, faculty, and their immediate dependents</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px;">Present valid documentation at enrollment to avail of applicable discounts. Discounts are applied through the Horizon One enrollment app or upon inquiry.</p>
+        </div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>E2. Are there promos I should watch out for?</strong></summary>
+        <div class="faq-answer">Yes. CSDA regularly announces promos through our <strong>Facebook page</strong> and the <strong>Horizon One app.</strong> These include early bird rates, seasonal offers, and track bundle deals. The best way to stay updated is to follow the CSDA Facebook page and check the Horizon One app regularly.<br><a href="https://csda-horizon-one.vercel.app/">Enroll &amp; check promos: https://csda-horizon-one.vercel.app/</a></div>
+      </details>
+      <details class="faq-card">
+        <summary><strong>E3. What is the Create+ Card and what are the perks?</strong></summary>
+        <div class="faq-answer">The <strong>Create+ Card</strong> is the CSDA alumni card — your proof that you are part of the CSDA creative community. Create+ Cardholders enjoy exclusive perks including:<br>- <strong>Priority enrollment</strong> for new terms and in-demand tracks<br>- <strong>Alumni discount</strong> on select courses and tracks<br>- <strong>Access to exclusive Create+ content and free courses</strong> before public release<br>- <strong>Early access to new Explorer Badge courses</strong> before they go live<br>- <strong>Recognition at Grad Show events</strong> as part of the CSDA alumni community<br><em>Create+ Card details and application available through the Horizon One app and the CSDA Facebook page.</em></div>
+      </details>
+
+      <div class="section-label sl-blue">F. THE GRAD SHOW</div>
+      <details class="faq-card">
+        <summary><strong>F1. What is the Grad Show and who can join?</strong></summary>
+        <div class="faq-answer">The CSDA Grad Show is the public capstone showcase exclusively for <strong>Level 3 Master Class</strong> graduates. Students present their portfolio piece and capstone project live to an audience of family, studios, and sponsors. It is the most visible proof of what a CSDA student can produce — and the ultimate milestone of the Master Class journey.</div>
+      </details>
+
+      <p style="margin-top:18px;font-size:13px;color:var(--mid);">Document Status: Public-Facing Working Draft<br>Cordillera School of Digital Arts | #CreatedToCreate | #LevelUpYourArt<br>Enroll at: <a href="https://csda-horizon-one.vercel.app/">https://csda-horizon-one.vercel.app/</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer class="footer">
+  <p><span>Cordillera School of Digital Arts</span> &nbsp;·&nbsp; 3 Levels of Learning &nbsp;·&nbsp; Program Document v1.6 &nbsp;·&nbsp; Updated May 2026</p>
+  <p style="margin-top:6px;"><span>#CreatedToCreate</span> &nbsp;&nbsp; <span>#LevelUpYourArt</span></p>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.track-header').forEach(header => {
+      header.tabIndex = 0;
+      header.setAttribute('role', 'button');
+      header.setAttribute('aria-expanded', 'true');
+      header.addEventListener('click', () => {
+        const track = header.closest('.track-block');
+        if (!track) return;
+        const collapsed = track.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', String(!collapsed));
+      });
+      header.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          header.click();
+        }
+      });
+    });
+
+    document.querySelectorAll('.section-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const section = toggle.closest('.collapsible-section');
+        if (!section) return;
+        const collapsed = section.classList.toggle('collapsed');
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+    });
+
+    const expandAll = document.querySelector('.expand-all');
+    const collapseAll = document.querySelector('.collapse-all');
+    const setAllSections = open => {
+      document.querySelectorAll('.collapsible-section').forEach(section => {
+        section.classList.toggle('collapsed', !open);
+        const toggle = section.querySelector('.section-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded', String(open));
+      });
+    };
+    if (expandAll) {
+      expandAll.addEventListener('click', () => setAllSections(true));
+    }
+    if (collapseAll) {
+      collapseAll.addEventListener('click', () => setAllSections(false));
+    }
+  });
+
+  // ═════════════════════════════════════════
+  // COURSE DETAILS MODAL FUNCTIONALITY
+  // ═════════════════════════════════════════
+  
+  const courseData = {
+    'FDN 101': { name: 'Digital Painting Fundamentals', sessions: 15, hours: 45, price: '₱4,500' },
+    'FDN 102': { name: 'Dynamic Figures: Anatomy for Artists', sessions: 12, hours: 30, price: '₱15,050' },
+    'FDN 103': { name: 'Dynamic Illustration', sessions: 10, hours: 25, price: 'FREE' },
+    'PIN 101': { name: 'Watercolor', sessions: 5, hours: 12.5, price: '₱1,500' },
+    'PIN 102': { name: 'Acrylic', sessions: 5, hours: 12.5, price: '₱1,500' },
+    'PIN 103': { name: 'Coffee Painting', sessions: 5, hours: 12.5, price: '₱1,500' },
+    'PIN 104': { name: 'Oil Painting', sessions: 5, hours: 12.5, price: '₱1,500' },
+    'PIN 105': { name: 'Gouache', sessions: 5, hours: 12.5, price: '₱1,500' },
+    'CAC 101': { name: 'Character Design for Game and Animation', sessions: 12, hours: 30, price: '₱3,600' },
+    'CAC 102': { name: 'Storytelling with Backgrounds for Animation and Game', sessions: 15, hours: 30, price: '₱4,500' },
+    'CAC 103': { name: 'Comics! From Traditional to Digital — Ink & Layouts', sessions: 15, hours: 45, price: '₱4,500' },
+    'ANM 101': { name: 'Traditional Animation: Fundamentals', sessions: 5, hours: 15, price: '₱1,500' },
+    'ANM 102': { name: 'Japanese Animation', sessions: 15, hours: 30, price: '₱4,500' },
+    'ANM 103': { name: 'Desktop Animation with Adobe Animate', sessions: 5, hours: 15, price: '₱1,500' },
+    'ANM 104': { name: 'Animation-Ready: Character Design to Rigging', sessions: 15, hours: 30, price: '₱4,500' },
+    'CMA 101': { name: 'Mastering Graphic Design: Brand Identity', sessions: 5, hours: 15, price: '₱8,550' },
+    'CMA 102': { name: 'Logo Design: Creating Icons with Impact', sessions: 5, hours: 15, price: '₱7,550' },
+    'CMA 103': { name: 'Graphic Design for Social Media', sessions: 5, hours: 15, price: '₱9,750' },
+    'CMA 104': { name: 'Motion Graphics', sessions: 5, hours: 15, price: '₱8,550' },
+    'CMA 105': { name: 'Video Editing', sessions: 5, hours: 15, price: '₱7,550' },
+    'HO 101': { name: 'Introduction to 3D Character Design', sessions: 15, hours: 45, price: '₱4,500' },
+    'HO 102': { name: 'Character Design for Game & Animation (2D)', sessions: 12, hours: 30, price: '₱3,600' },
+    'HO 103': { name: 'Advanced Character Design: Realism & Stylization', sessions: 15, hours: 45, price: '₱4,500' },
+    'HO 105': { name: 'Animation-Ready! Character Design to Rigging (2D)', sessions: 15, hours: 30, price: '₱4,500' },
+    'HO 106': { name: 'Japanese Anime Character Pipeline', sessions: 12, hours: 30, price: '₱3,600' },
+    'HO 107': { name: 'Design for Splash Art & Trading Card Games', sessions: 15, hours: 45, price: '₱4,500' }
+  };
+
+  // Function to open modal with course details
+  function openCourseModal(courseCode) {
+    const course = courseData[courseCode];
+    if (!course) return;
+
+    document.getElementById('modalCourseCode').textContent = courseCode;
+    document.getElementById('modalCourseName').textContent = course.name;
+    document.getElementById('modalSessions').textContent = course.sessions + ' Sessions';
+    document.getElementById('modalHours').textContent = course.hours + ' Hours';
+    document.getElementById('modalPrice').textContent = course.price;
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    if (modalOverlay) {
+      modalOverlay.classList.add('active');
+    }
+  }
+
+  // Function to close modal
+  function closeCourseModal() {
+    const modalOverlay = document.getElementById('modalOverlay');
+    if (modalOverlay) {
+      modalOverlay.classList.remove('active');
+    }
+  }
+
+  // Setup modal event handlers when DOM is ready
+  const setupModalHandlers = () => {
+    const modalClose = document.querySelector('.modal-close');
+    const modalOverlay = document.getElementById('modalOverlay');
+
+    // Close modal on X button click
+    if (modalClose) {
+      modalClose.addEventListener('click', closeCourseModal);
+    }
+
+    // Close modal on overlay click
+    if (modalOverlay) {
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          closeCourseModal();
+        }
+      });
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('modalOverlay');
+        if (overlay && overlay.classList.contains('active')) {
+          closeCourseModal();
+        }
+      }
+    });
+  };
+
+  // Add click handlers to all course rows
+  const attachCourseHandlers = () => {
+    setupModalHandlers();
+    
+    document.querySelectorAll('.course-table tbody tr').forEach(row => {
+      const codeCell = row.querySelector('td:first-child');
+      if (codeCell) {
+        const courseCode = codeCell.textContent.trim();
+        if (courseData[courseCode]) {
+          row.style.cursor = 'pointer';
+          const courseNameCell = row.querySelector('.course-name');
+          if (courseNameCell) {
+            courseNameCell.classList.add('course-name-clickable');
+          }
+          row.addEventListener('click', () => openCourseModal(courseCode));
+        }
+      }
+    });
+  };
+
+  // Attach handlers on DOMContentLoaded if not already loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachCourseHandlers);
+  } else {
+    // Already loaded
+    attachCourseHandlers();
+  }
+</script>
+
+<!-- ═════════════════════════════════════════ -->
+<!-- COURSE DETAILS MODAL -->
+<!-- ═════════════════════════════════════════ -->
+<div id="modalOverlay" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalCourseName">Course Name</h2>
+        <div class="course-code" id="modalCourseCode">CODE</div>
+      </div>
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-row">
+        <div class="detail-icon sessions">📚</div>
+        <div class="detail-info">
+          <h3>Sessions</h3>
+          <p id="modalSessions">0 Sessions</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon hours">⏱️</div>
+        <div class="detail-info">
+          <h3>Duration</h3>
+          <p id="modalHours">0 Hours</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon price">💰</div>
+        <div class="detail-info">
+          <h3>Price</h3>
+          <p id="modalPrice">Price</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="https://csda-horizon-one.vercel.app/" class="enroll-btn">Enroll Now</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
