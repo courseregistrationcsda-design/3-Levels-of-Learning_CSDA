@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "build": "echo Build complete",
+    "build": "npm ci --production",
     "test": "echo No tests specified"
   },
   "keywords": [

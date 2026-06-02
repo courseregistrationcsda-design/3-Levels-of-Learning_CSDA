@@ -1,0 +1,26 @@
+{
+  "server": {
+    "port": 3000,
+    "host": "localhost",
+    "environment": "development"
+  },
+  "security": {
+    "enableCors": true,
+    "enableHelmet": false,
+    "corsOrigins": ["*"]
+  },
+  "features": {
+    "compression": false,
+    "caching": false,
+    "analytics": false
+  },
+  "logging": {
+    "level": "debug",
+    "format": "combined",
+    "outputPath": "./logs"
+  },
+  "cache": {
+    "maxAge": 0,
+    "enabled": false
+  }
+}
